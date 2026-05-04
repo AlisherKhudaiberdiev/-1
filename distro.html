@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ distro.name }} — Linux Wiki{% endblock %}
+
+{% block content %}
+<!-- Вкладки управления (как в MediaWiki) -->
+<div class="wiki-tabs-container">
+    <div class="wiki-tabs-left">
+        <a href="/distro/{{ distro.id }}" class="wiki-tab active">Статья</a>
+        <a href="#" class="wiki-tab">Обсуждение</a>
+    </div>
+    <div class="wiki-tabs-right">
+        <a href="/distro/{{ distro.id }}" class="wiki-tab active">Читать</a>
+        {% if current_user.is_authenticated %}
+            <a href="/distro/{{ distro.id }}/edit" class="wiki-tab">Править</a>
+            <a href="/distro/{{ distro.id }}/delete" class="wiki-tab delete-link" onclick="return confirm('Вы действительно хотите удалить эту статью?')">Удалить</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="wiki-article">
+    <h1 class="wiki-title">{{ distro.name }}</h1>
+    <p class="wiki-subtitle">Материал из Linux Wiki — аналитического портала о дистрибутивах.</p>
+
+    <div class="row mt-4">
+        <div class="col-lg-8 col-md-7">
+            <!-- Вводная секция -->
+            <p class="lead-text">
+                <strong>{{ distro.name }}</strong> — {{ distro.short_desc }}
+            </p>
+
+            <div class="wiki-toc">
+                <div class="toc-title text-center fw-bold">Содержание</div>
+                <ul>
+                    <li><a href="#overview">1. Обзор</a></li>
+                    <li><a href="#details">2. Технические характеристики</a></li>
+                </ul>
+            </div>
+
+            <h2 id="overview" class="wiki-section-title">Обзор</h2>
+            <div class="article-content">
+                {{ distro.full_desc | replace('\n', '<br>') | safe }}
+            </div>
+        </div>
+
+        <!-- Инфобокс (Карточка справа) -->
+        <div class="col-lg-4 col-md-5">
+            <table class="wiki-infobox">
+                <thead>
+                    <tr>
+                        <th colspan="2">{{ distro.name }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td colspan="2" class="text-center py-3 bg-white">
+                            {% if distro.logo_url %}
+                                <img src="{{ distro.logo_url }}" alt="Logo {{ distro.name }}" class="infobox-image">
+                            {% else %}
+                                <div class="no-image">Нет изображения</div>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Семейство ОС</th>
+                        <td>Linux</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Пакетный менеджер</th>
+                        <td>{{ distro.package_type }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Окружение (DE)</th>
+                        <td>{{ distro.desktop_env }}</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Состояние</th>
+                        <td>Активное</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Официальный сайт</th>
+                        <td><a href="{{ distro.website }}" target="_blank" class="wiki-link external">{{ distro.website.replace('https://', '') }}</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

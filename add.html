@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    {% if distro %}Редактировать {{ distro.name }}{% else %}Создать статью{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="wiki-article">
+    <h1 class="wiki-title">{% if distro %}Редактирование{% else %}Создание новой статьи{% endif %}</h1>
+    
+    <div class="wiki-article-container p-4 mt-3">
+        <form method="POST">
+            <div class="row">
+                <!-- Название -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold small">Название дистрибутива:</label>
+                    <input type="text" name="name" class="wiki-input-text" value="{{ distro.name if distro else '' }}" required>
+                </div>
+                
+                <!-- Логотип -->
+                <div class="col-md-6 mb-3">
+                    <label class="fw-bold small">URL логотипа:</label>
+                    <input type="text" name="logo_url" class="wiki-input-text" value="{{ distro.logo_url if distro else '' }}">
+                </div>
+            </div>
+
+            <!-- Краткое описание -->
+            <div class="mb-3">
+                <label class="fw-bold small">Краткое описание:</label>
+                <input type="text" name="short_desc" class="wiki-input-text" value="{{ distro.short_desc if distro else '' }}">
+            </div>
+
+            <div class="row">
+                <!-- Пакетный менеджер -->
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold small">Пакетный менеджер:</label>
+                    <input type="text" name="package_type" class="wiki-input-text" value="{{ distro.package_type if distro else '' }}">
+                </div>
+                
+                <!-- Окружение -->
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold small">Окружение (DE):</label>
+                    <input type="text" name="desktop_env" class="wiki-input-text" value="{{ distro.desktop_env if distro else '' }}">
+                </div>
+
+                <!-- ВОТ ЭТО ПОЛЕ ВЫЗЫВАЛО ОШИБКУ -->
+                <div class="col-md-4 mb-3">
+                    <label class="fw-bold small">Официальный сайт:</label>
+                    <input type="text" name="website" class="wiki-input-text" value="{{ distro.website if distro else '' }}" placeholder="https://...">
+                </div>
+            </div>
+
+            <!-- Полный текст статьи -->
+            <div class="mb-4">
+                <label class="fw-bold small">Текст статьи (Wiki-разметка/HTML):</label>
+                <textarea name="full_desc" class="wiki-input-text" rows="10" required>{{ distro.full_desc if distro else '' }}</textarea>
+            </div>
+
+            <div class="border-top pt-3 d-flex gap-2">
+                <button type="submit" class="wiki-btn-save">Записать страницу</button>
+                <a href="/" class="btn btn-light btn-sm border">Отмена</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

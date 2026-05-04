@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="wiki-title">Добро пожаловать в Linux Wiki</h1>
+<p>В этой энциклопедии собрана аналитическая информация о дистрибутивах Linux.</p>
+
+<h2 class="mt-4">Популярные статьи</h2>
+<hr>
+<ul class="article-list">
+    {% for distro in distros %}
+    <li>
+        <a href="/distro/{{ distro.id }}" class="article-link">{{ distro.name }}</a> — {{ distro.short_desc }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
